@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"reflect"
 	"strconv"
+	"strings"
 	"text/scanner"
 
 	"github.com/shopspring/decimal"
@@ -94,8 +95,14 @@ func parseString(c context.Context, p *Parser) (Evaluable, error) {
 }
 
 func parseNumber(c context.Context, p *Parser) (Evaluable, error) {
-	n, err := strconv.ParseFloat(p.TokenText(), 64)
+	text := p.TokenText()
+	if p.lastScan == scanner.Int && (strings.HasPrefix(text, "0x") || strings.HasPrefix(text, "0X")) {
+		// ParseFloat requires a binary exponent for hexadecimal numbers.
+		text += "p0"
+	}
+	n, err := strconv.ParseFloat(text, 64)
 	if err != nil {
+		err.(*strconv.NumError).Num = p.TokenText()
 		return nil, err
 	}
 	return p.Const(n), nil

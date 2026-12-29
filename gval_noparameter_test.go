@@ -16,6 +16,31 @@ func TestNoParameter(t *testing.T) {
 				want:       100.0,
 			},
 			{
+				name:       "Hex integer",
+				expression: "0xff",
+				want:       255.0,
+			},
+			{
+				name:       "Negative hex integer with uppercase prefix",
+				expression: "-0X1_00",
+				want:       -256.0,
+			},
+			{
+				name:       "Hex integer larger than uint64",
+				expression: "0x10000000000000000",
+				want:       float64(1 << 64),
+			},
+			{
+				name:       "Hex float with binary exponent",
+				expression: "0x1.8p2",
+				want:       6.0,
+			},
+			{
+				name:       "Leading zero stays decimal",
+				expression: "010 == 0xa",
+				want:       true,
+			},
+			{
 				name:       "Single PLUS",
 				expression: "51 + 49",
 				want:       100.0,

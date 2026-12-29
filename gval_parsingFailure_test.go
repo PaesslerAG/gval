@@ -151,14 +151,19 @@ func TestParsingFailure(t *testing.T) {
 				wantErr:    `strconv.ParseFloat: parsing "0x": invalid syntax`,
 			},
 			{
-				name:       "Hex float (Unsupported)",
+				name:       "Hex float missing exponent",
 				expression: "0x1.1",
 				wantErr:    `strconv.ParseFloat: parsing "0x1.1": invalid syntax`,
 			},
 			{
 				name:       "Hex invalid letter",
 				expression: "0x12g1",
-				wantErr:    `strconv.ParseFloat: parsing "0x12": invalid syntax`,
+				wantErr:    unexpected("Ident", "operator"),
+			},
+			{
+				name:       "Hex invalid separator",
+				expression: "0x1__2",
+				wantErr:    `strconv.ParseFloat: parsing "0x1__2": invalid syntax`,
 			},
 			{
 				name:       "Error after camouflage",
