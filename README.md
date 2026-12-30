@@ -82,7 +82,7 @@ The default language is in serveral sub languages like text, arithmetic or propo
 - Modifiers: `+` `-` `/` `*` `&` `|` `^` `**` `%` `>>` `<<`
 - Comparators: `>` `>=` `<` `<=` `==` `!=` `=~` `!~`
 - Logical ops: `||` `&&`
-- Numeric constants, as 64-bit floating point (`12345.678`)
+- Decimal and hexadecimal numeric constants, evaluated as `float64` (`12345.678`, `0xff`, `0X2A`, `0x1.8p2`)
 - String constants (double quotes: `"foobar"`)
 - Date function 'Date(x)', using any permutation of RFC3339, ISO8601, ruby date, or unix date
 - Boolean constants: `true` `false`
